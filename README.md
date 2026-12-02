@@ -1,1 +1,1 @@
-# QA Орешкина Ирина Git
+# QA Irina O Git
