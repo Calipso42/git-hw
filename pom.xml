@@ -7,7 +7,8 @@
     <groupId>qa.start</groupId>
     <artifactId>qa-start</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <name>QA course: starter project</name>
+    <name>QA course: Maven practice</name>
+    <description>Практика работы с зависимостями, свойствами и плагинами в Maven</description>
 
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
@@ -20,6 +21,7 @@
         <allure-report.version>2.46.2</allure-report.version>
         <jackson.version>2.23.0</jackson.version>
         <slf4j.version>2.0.20</slf4j.version>
+        <assertj.version>3.26.3</assertj.version>
     </properties>
 
     <!--
@@ -101,6 +103,12 @@
             <artifactId>selenium-java</artifactId>
             <version>${selenium.version}</version>
             <scope>test</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.seleniumhq.selenium</groupId>
+                    <artifactId>selenium-edge-driver</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <!-- Allure: данные для отчёта (allure-jupiter — новое имя allure-junit5) -->
         <dependency>
@@ -121,7 +129,12 @@
             <version>${slf4j.version}</version>
             <scope>test</scope>
         </dependency>
-
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <version>${assertj.version}</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
@@ -129,7 +142,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.16.0</version>
+                <version>3.13.0</version>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
