@@ -1,0 +1,29 @@
+package HomeWork25;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.List;
+
+public class Task1 {
+    public static void main (String[] args){
+
+        List<Integer> numbers = new ArrayList<>(Arrays.asList(1,2,3,4,5,6,7,8,9,10));
+        System.out.println("Исходный список: " + numbers);
+
+        Iterator<Integer>iterator = numbers.iterator();
+
+        while (iterator.hasNext()) {
+            Integer currentNumber= iterator.next();
+            if(currentNumber%2==0){
+                iterator.remove();
+            }
+        }
+
+        System.out.println("После удаления чётных: " + numbers);
+
+
+    }
+
+
+}
